@@ -1,5 +1,24 @@
 # Routers
 
+## Path
+
+Tango supports 3 forms path:
+
+* static path
+`tg.Get("/", new(Action))`
+* named path
+`tg.Get("/:name", new(Action))`
+* regexp path
+`tg.Get("/(.*)", new(Action))`
+
+## Params
+
+The matched params can get By *Context
+For Named Path: `ctx.Params().Get(":name")`
+For Regexp Path: `ctx.Params().Get(":0")`
+
+## Funcs & Actions
+
 Tango supports 5 forms functions or struct methods:
 
 * func()

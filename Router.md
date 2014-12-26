@@ -10,9 +10,9 @@ Tango supports 5 forms functions or struct methods:
 * struct.Get()
 
 ## func()
-`
+```Go
 t := tango.Classic()
 t.Get("/", func() string {
     return "hello tango"
 })
-`
+```

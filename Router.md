@@ -16,3 +16,19 @@ t.Get("/", func() string {
     return "hello tango"
 })
 ```
+
+## func(http.ResponseWriter, *http.Request)
+```Go
+t := tango.Classic()
+t.Post("/", func(w http.ResponseWriter, *http.Request) {
+    w.Write([]byte("hello tango"))
+})
+```
+
+## func(*tango.Context)
+```Go
+t := tango.Classic()
+t.Get("/:name", func(ctx *tango.Context) {
+    ctx.Write([]byte("hello " + ctx.Params().Get(":name")))
+})
+```

@@ -1,0 +1,18 @@
+# Routers
+
+Tango supports 5 forms functions or struct methods:
+
+* func()
+* func(http.ResponseWriter, *http.Request)
+* func(*tango.Context)
+* func(http.Response.Writer)
+* func(*http.Request)
+* struct.Get()
+
+## func()
+`
+t := tango.Classic()
+t.Get("/", func() string {
+    return "hello tango"
+})
+`

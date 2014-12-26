@@ -1,6 +1,7 @@
 Welcome to the tango wiki!
 
-* [Basic](Basic)
 * [Router](Router)
 * [Return](Return)
+* [Static](Static)
+* [Compress](Compress)
 * [Handler](Handler)

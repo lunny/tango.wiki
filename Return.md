@@ -4,22 +4,27 @@ According func or method's return values, returnHandle will automatically write 
 
 The return value could be below types or interfaces:
 
-* string
+* `string`
 Will convert string to []byte and write to ResponseWriter
-* []byte
+
+* `[]byte`
 Write to ResponseWriter
-* error
+
+* `error`
 If error is not nil, Write header 500 and the content is error.Error()
-* AbortError
+
+* `AbortError`
 if AbortError, Write header AbortError.Code and the content is AbortError.Error()
 
 And if you have an anonymous tango.Json or tango.Xml, the return value could be:
-* error
+* `error`
 If it's Json, will reproduce {"err": err.Error()}
-* map
+
+* `map`
 If it's Json, will reproduce json
-* slice
-* structs
+
+* `slice`
+* `structs`
 will reproduce json
 
 For example, we will write a json response.

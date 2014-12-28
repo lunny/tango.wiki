@@ -4,7 +4,7 @@ In tango, almost anything will be Handler. Write your Handlers are easy.
 
 ```Go
 type Handler interface {
-    Handle(*Context)
+    Handle(*tango.Context)
 }
 ```
 

@@ -8,6 +8,22 @@ type Handler interface {
 }
 ```
 
+For example:
+```Go
+type HelloHandler struct {
+}
+
+func (h *HelloHandler) Handle(ctx *tango.Context) {
+    fmt.Println("before")
+    ctx.Next()
+    fmt.Println("after")
+}
+
+t := tango.Classic()
+t.Use(new(HelloHandler))
+t.Run()
+```
+
 Also, tango support your old form handler via UseHandler()
 
 ```

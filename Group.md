@@ -41,3 +41,19 @@ o.Group("/api", func(g *tango.Group) {
     })
 })
 ```
+
+Virtual Groups:
+```Go
+o := tango.Classic()
+o.Group("", func(g *tango.Group) {
+    g.Get("/1", func() string {
+	return "/1"
+    })
+})
+
+o.Group("", func(g *tango.Group) {
+    g.Post("/2", func() string {
+	return "/2"
+    })
+})
+```

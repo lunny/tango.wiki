@@ -24,10 +24,21 @@ t.Use(new(HelloHandler))
 t.Run()
 ```
 
-Also, tango support your old form handler via UseHandler()
-
+Also, you can use a function as your handler:
+```Go
+tg.Use(tango.Handler(func(ctx *tango.Context){
+    fmt.Println("before")
+    ctx.Next()
+    fmt.Println("after")
+}))
 ```
-func (t *Tango) UseHandler(handler http.Handler)
+
+Of course, tango support your old form handler via UseHandler()
+
+```Go
+tg.UseHandler(http.Handler(func(resp http.ResponseWriter, req *http.Request) {
+     
+}))
 ```
 
 # Call stack

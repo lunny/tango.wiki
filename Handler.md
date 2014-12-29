@@ -57,4 +57,4 @@ tango.ServeHttp
 
 In your Handler, all codes before `ctx.Next()` will be called before Action(If matched) will be called. All codes after `ctx.Next()` will be called after Action(If matched) called.
 
-Of course, If your handler **DO NOT** call `ctx.Next()`. All call stack will be end directly.
+Of course, If your handler **DO NOT** call `ctx.Next()`. All call stack after will be not executed.

@@ -14,7 +14,9 @@ o := tango.Classic()
 o.Group("/api", g)
 ```
 
-The second:
+Then `/api/1` will match function 1 and `/api/2` will match function 2.
+
+The second way:
 ```Go
 o := tango.Classic()
 o.Group("/api", func(g *tango.Group) {
@@ -26,6 +28,7 @@ o.Group("/api", func(g *tango.Group) {
     })
 })
 ```
+Then `/api/1` will match function 1 and `/api/2` will match function 2.
 
 Of course, `Group` can has child `Group`:
 ```Go
@@ -41,8 +44,9 @@ o.Group("/api", func(g *tango.Group) {
     })
 })
 ```
+Then `/api/v1/1` will match function 1 and `/api/v2/2` will match function 2.
 
-Virtual Groups:
+Sometimes, we only split routers logically, but they has same parent router. Then we can only put blank string to make virtual Groups:
 ```Go
 o := tango.Classic()
 o.Group("", func(g *tango.Group) {
@@ -57,3 +61,4 @@ o.Group("", func(g *tango.Group) {
     })
 })
 ```
+Then `/1` will match function 1 and `/2` will match function 2.

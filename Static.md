@@ -1,0 +1,25 @@
+* Static
+
+Static lets you make an one line web server.
+
+```Go
+func main() {
+    t := tango.Static()
+    t.Run()
+}
+```
+
+Then, put your files on `./public` folder. You can visit them directly.
+For example:
+```
+http://localhost/images/logo.png  --> ./public/images/logo.png
+```
+
+Of course, you can add yourself `handler` to specify the process.
+```Go
+func main() {
+    t := tango.Static()
+    t.Use(AuthHandler)
+    t.Run()
+}
+```

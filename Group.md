@@ -26,3 +26,18 @@ o.Group("/api", func(g *tango.Group) {
     })
 })
 ```
+
+Of course, `Group` can has child `Group`:
+```Go
+o := tango.Classic()
+o.Group("/api", func(g *tango.Group) {
+    g.Group("/v1", func(cg *tango.Group) {
+        cg.Get("/1", func() string {
+	    return "/1"
+        })
+        cg.Post("/2", func() string {
+	    return "/2"
+        })
+    })
+})
+```

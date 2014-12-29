@@ -4,7 +4,7 @@ Tango has a default compress handler to compress indicated static files accordin
 
 ```Go
 type CompressExample struct {
-	Compress // add this for ask compress according request accept-encoding, if no accept-encoding, not compress
+	tango.Compress // add this for ask compress according request accept-encoding, if no accept-encoding, not compress
 }
 
 func (CompressExample) Get() string {
@@ -18,7 +18,7 @@ o.Run()
 
 ```Go
 type GZipExample struct {
-	GZip // add this for ask compress to GZip, if accept-encoding has no gzip, then not compress
+	tango.GZip // add this for ask compress to GZip, if accept-encoding has no gzip, then not compress
 }
 
 func (GZipExample) Get() string {
@@ -32,7 +32,7 @@ o.Run()
 
 ```Go
 type DeflateExample struct {
-	Deflate // add this for ask compress to Deflate, if not support then not compress
+	tango.Deflate // add this for ask compress to Deflate, if not support then not compress
 }
 
 func (DeflateExample) Get() string {

@@ -7,3 +7,4 @@ Welcome to the tango wiki!
 * [Static](Static)
 * [Compress](Compress)
 * [Handler](Handler)
+* [Inject](Inject)

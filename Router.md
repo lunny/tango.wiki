@@ -68,14 +68,6 @@ t.Get("/:name", func(ctx *tango.Context) {
 })
 ```
 
-## func(*tango.Context)
-```Go
-t := tango.Classic()
-t.Get("/:name", func(ctx *tango.Context) {
-    ctx.Write([]byte("hello " + ctx.Params().Get(":name")))
-})
-```
-
 ## structs
 ```Go
 type Action struct {}

@@ -1,6 +1,6 @@
 # Handler
 
-In tango, almost anything will be Handler. Write your Handlers are easy.
+Handler is the middleware of tango. In tango, almost everything will be Handler. Write your Handlers are easy.
 
 ```Go
 type Handler interface {

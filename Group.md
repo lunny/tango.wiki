@@ -1,6 +1,6 @@
 Group let's you simple your routers.
 
-There two ways to use `Group`:
+There are two ways to use `Group`:
 ```Go
 g := tango.NewGroup()
 g.Get("/1", func() string {
@@ -30,7 +30,7 @@ o.Group("/api", func(g *tango.Group) {
 ```
 Then `/api/1` will match function 1 and `/api/2` will match function 2.
 
-Of course, `Group` can has child `Group`:
+Of course, `Group` can has children `Group`:
 ```Go
 o := tango.Classic()
 o.Group("/api", func(g *tango.Group) {

@@ -1,0 +1,20 @@
+* Event
+
+Your can execute your codes before and after struct methods:
+```Go
+type EventAction struct {
+	tango.Ctx
+}
+
+func (c *EventAction) Get() {
+	c.Write([]byte("get"))
+}
+
+func (c *EventAction) Before() {
+	c.Write([]byte("before "))
+}
+
+func (c *EventAction) After() {
+	c.Write([]byte(" after"))
+}
+```

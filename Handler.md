@@ -26,7 +26,7 @@ t.Run()
 
 Also, you can use a function as your handler:
 ```Go
-tg.Use(tango.Handler(func(ctx *tango.Context){
+tg.Use(tango.HandlerFunc(func(ctx *tango.Context){
     fmt.Println("before")
     ctx.Next()
     fmt.Println("after")

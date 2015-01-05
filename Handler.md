@@ -10,10 +10,23 @@ type Handler interface {
 
 For example:
 ```Go
-type HelloHandler struct {
+func MyHandler() tango.HandlerFunc {
+    return func(ctx *tango.Context) {
+        fmt.Println("this is my first tango handler")
+        ctx.Next()
+    }
 }
 
-func (h *HelloHandler) Handle(ctx *tango.Context) {
+t := tango.Classic()
+t.Use(MyHandler())
+t.Run()
+```
+
+Another form:
+```
+type HelloHandler struct {}
+
+func (HelloHandler) Handle(ctx *tango.Context) {
     fmt.Println("before")
     ctx.Next()
     fmt.Println("after")
@@ -24,22 +37,23 @@ t.Use(new(HelloHandler))
 t.Run()
 ```
 
-Also, you can use a function as your handler:
+Also, you can directly use a function as your handler:
 ```Go
-tg.Use(tango.HandlerFunc(func(ctx *tango.Context){
+tg.Use(func(ctx *tango.Context){
     fmt.Println("before")
     ctx.Next()
     fmt.Println("after")
-}))
+})
 ```
 
-Of course, tango support your old form handler via UseHandler()
+For compitable, tango supports your old form handler via UseHandler()
 
 ```Go
 tg.UseHandler(http.Handler(func(resp http.ResponseWriter, req *http.Request) {
      
 }))
 ```
+Old handler will be called before action invoked.
 
 # Call stack
 When a request call by tango, below is the call stack:

@@ -12,13 +12,12 @@ func main() {
 If you only want to make a static web server, just:
 ```Go
 func main() {
-    t := tango.Static()
+    t := tango.New(Static("./public", "", []string{"index.html", "index.htm"}))
     t.Run()
 }
 ```
 then put your files on `./public` folder, and you can visit them directly.
 
-If you want to custom yourself handler stack, you can use:
+If you want to custom your Logger library, you can use:
 
-* `New()`
-* `NewWithLog()`
+* `NewWithLog(Logger, ...tango.Handler)`

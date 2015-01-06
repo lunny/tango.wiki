@@ -1,5 +1,3 @@
-* Static
-
 Static lets you make an one line web server.
 
 ```Go

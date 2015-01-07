@@ -1,5 +1,7 @@
 Welcome to the tango wiki!
 
+[简体中文](ZH_Home)
+
 Core Features:
 * [Tango](Tango)
 * [Router](Router)

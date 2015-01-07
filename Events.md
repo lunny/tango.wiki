@@ -1,4 +1,4 @@
-* Event
+* Events
 
 Your can execute your codes before and after struct methods:
 ```Go
@@ -16,5 +16,11 @@ func (c *EventAction) Before() {
 
 func (c *EventAction) After() {
 	c.Write([]byte(" after"))
+}
+
+func main() {
+    t := tango.Classic()
+    t.Use(events.Events())
+    t.Run()
 }
 ```

@@ -1,5 +1,6 @@
 Welcome to the tango wiki!
 
+Core Features:
 * [Tango](Tango)
 * [Router](Router)
 * [Params](Params)
@@ -9,4 +10,6 @@ Welcome to the tango wiki!
 * [Compress](Compress)
 * [Handler](Handler)
 * [Injection](Injection)
-* [Event](Event)
+
+Middlewares:
+* [Events](Events)

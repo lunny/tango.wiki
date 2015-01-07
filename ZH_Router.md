@@ -1,0 +1,80 @@
+# Routers
+
+## Path
+
+Tango支持3种形式的路由匹配规则：
+
+* 静态路由
+`tg.Get("/", new(Action))`
+* 命名路由
+`tg.Get("/:name", new(Action))`
+* 正则路由
+`tg.Get("/(.*)", new(Action))`
+
+## Params
+
+请求路径匹配后的参数可以通过*Context获得：
+
+* 对于命名路由: `ctx.Params().Get(":name")`
+* 对于正则路由: `ctx.Params().Get(":0")`
+
+## Funcs & Actions
+
+Tango 支持 5 种行驶的函数或结构体方法作为执行体：
+
+* func()
+* func(http.ResponseWriter, *http.Request)
+* func(*tango.Context)
+* func(http.Response.Writer)
+* func(*http.Request)
+* struct.Get()
+
+## func()
+```Go
+t := tango.Classic()
+t.Get("/", func() string {
+    return "hello tango"
+})
+```
+
+## func(http.ResponseWriter, *http.Request)
+```Go
+t := tango.Classic()
+t.Post("/", func(w http.ResponseWriter, *http.Request) {
+    w.Write([]byte("hello tango"))
+})
+```
+
+## func(http.ResponseWriter)
+```Go
+t := tango.Classic()
+t.Post("/", func(w http.ResponseWriter) {
+    w.Write([]byte("hello tango"))
+})
+```
+
+## func(*http.Request)
+```Go
+t := tango.Classic()
+t.Post("/", func(req *http.Request) string {
+    return req.FormValue("key")
+})
+```
+
+## func(*tango.Context)
+```Go
+t := tango.Classic()
+t.Get("/:name", func(ctx *tango.Context) {
+    ctx.Write([]byte("hello " + ctx.Params().Get(":name")))
+})
+```
+
+## structs
+```Go
+type Action struct {}
+func (a *Action) Get() string {
+    return "haha"
+}
+t := tango.Classic()
+t.Get("/:name", new(Action))
+```

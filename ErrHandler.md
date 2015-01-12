@@ -13,7 +13,7 @@ o := tango.Classic()
 o.ErrHandler = tango.HandlerFunc(func(ctx *Context) {
     ctx.Write([]byte(prefix))
     switch res := ctx.Result.(type) {
-        case AbortError:
+        case tango.AbortError:
             ctx.WriteHeader(res.Code())
 	    ctx.Write([]byte(res.Error()))
         case error:

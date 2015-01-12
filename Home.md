@@ -12,6 +12,7 @@ Core Features:
 * [Compress](Compress)
 * [Handler](Handler)
 * [Injection](Injection)
+* [Error Handler](ErrHandler)
 
 Middlewares:
 * [Events](Events)

@@ -2,7 +2,7 @@ Static lets you make an one line web server.
 
 ```Go
 func main() {
-    t := tango.New(Static("./public", "", []string{"index.html", "index.htm"}))
+    t := tango.New(tango.Static())
     t.Run()
 }
 ```
@@ -18,7 +18,12 @@ Of course, you can add yourself `handler` to specify the process.
 func main() {
     t := tango.New()
     t.Use(AuthHandler)
-    t.Use(Static("./public", "", []string{"index.html", "index.htm"}))
+    t.Use(tango.Static())
     t.Run()
 }
+```
+
+Of course, you can use `StaticOptions` to custom your static, for example:
+```
+t.Use(tango.Static(tango.StaticOptions{Prefix:"static"}))
 ```

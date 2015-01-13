@@ -2,7 +2,7 @@ Static 让你用一行代码可以完成一个静态服务器。
 
 ```Go
 func main() {
-    t := tango.New(Static("./public", "", []string{"index.html", "index.htm"}))
+    t := tango.New(tango.Static())
     t.Run()
 }
 ```
@@ -17,7 +17,11 @@ http://localhost/images/logo.png  --> ./public/images/logo.png
 func main() {
     t := tango.New()
     t.Use(AuthHandler)
-    t.Use(Static("./public", "", []string{"index.html", "index.htm"}))
+    t.Use(tango.Static())
     t.Run()
 }
+```
+你也可以通过`StaticOptions`来改变Static的默认参数，比如：
+```Go
+t.Use(tango.Static(tango.StaticOptions{Prefix:"static"}))
 ```

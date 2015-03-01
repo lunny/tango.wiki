@@ -96,5 +96,10 @@ t.Route("POST:MyPost", "/", new(Action))
 
 ### 一次定义多个
 ```Go
-t.Route([]string{"GET", "POST"}, "/", new(Action))
+t.Route([]string{"GET:MyGet", "POST"}, "/", new(Action))
+```
+
+### 自定义多个
+```Go
+t.Route(map[string]string{"GET":"MyGet", "POST":"MyPost"}, "/", new(Action))
 ```

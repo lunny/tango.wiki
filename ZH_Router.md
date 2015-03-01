@@ -78,3 +78,23 @@ func (a *Action) Get() string {
 t := tango.Classic()
 t.Get("/:name", new(Action))
 ```
+
+## 也可以使用Route来支持路由，形式更灵活
+
+### GET请求
+```Go
+t.Route("GET", "/", new(Action))
+```
+
+### 自定义方法名
+```Go
+type Action struct {}
+func (Action) MyPost() {}
+
+t.Route("POST:MyPost", "/", new(Action))
+```
+
+### 一次定义多个
+```Go
+t.Route([]string{"GET", "POST"}, "/", new(Action))
+```

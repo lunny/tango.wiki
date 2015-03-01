@@ -77,3 +77,28 @@ func (a *Action) Get() string {
 t := tango.Classic()
 t.Get("/:name", new(Action))
 ```
+
+## More routes support
+
+### GET route
+```Go
+t.Route("GET", "/", new(Action))
+```
+
+### custom method route
+```Go
+type Action struct {}
+func (Action) MyPost() {}
+
+t.Route("POST:MyPost", "/", new(Action))
+```
+
+### define more route once
+```Go
+t.Route([]string{"GET:MyGet", "POST"}, "/", new(Action))
+```
+
+### define more route once via map
+```Go
+t.Route(map[string]string{"GET":"MyGet", "POST":"MyPost"}, "/", new(Action))
+```

@@ -8,6 +8,7 @@
 * [Compress](ZH_Compress)
 * [Handler](ZH_Handler)
 * [Injection](ZH_Injection)
+* [ErrHandler](ZH_ErrHandler)
 
 插件:
 * [Events](ZH_Events)

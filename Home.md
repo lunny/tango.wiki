@@ -16,3 +16,4 @@ Core Features:
 
 Middlewares:
 * [Events](Events)
+* [Session](Session)

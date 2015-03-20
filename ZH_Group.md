@@ -62,3 +62,14 @@ o.Group("", func(g *tango.Group) {
 })
 ```
 以上代码执行后，访问 `/1` 将执行函数1， `/2` 将执行函数2.
+
+最后，我们也可以将中间件应用于Group之上，用group的Use方法。
+```Go
+o := tango.Classic()
+o.Group("/api/v1", func(g *tango.Group) {
+    g.Use(handlers...)
+    g.Get("/1", func() string {
+    return "/1"
+    })
+})
+```

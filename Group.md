@@ -64,7 +64,7 @@ o.Group("", func(g *tango.Group) {
 Then `/1` will match function 1 and `/2` will match function 2.
 
 Last, you can add middlewares to a group.
-```
+```Go
 o := tango.Classic()
 o.Group("/api/v1", func(g *tango.Group) {
     g.Use(handlers...)

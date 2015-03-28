@@ -2,16 +2,18 @@ Session 是一个[Tango](https://github.com/lunny/tango)的session插件.
 
 ## 后台
 
-Currently session support some backends below:
+当前Session支持如下几种后台进行Session内容的存储:
 
-* Memory - memory as a session store
-* [Redis](http://github.com/tango-contrib/session-redis) - redis server as a session store
+* Memory - 将Session保存在内存中，这个是默认值
+* [Redis](http://github.com/tango-contrib/session-redis) - 使用redis服务器进行Session保存
+* [Ledis](http://github.com/tango-contrib/session-ledis) - 使用ledis服务器进行Session保存
+* [nodb](http://github.com/tango-contrib/session-nodb) - 使用nodb文件来保存Session
 
-## Installation
+## 安装
 
     go get github.com/tango-contrib/session
 
-## Simple Example
+## 例子
 
 ```Go
 package main
@@ -34,6 +36,22 @@ func main() {
     o := tango.Classic()
     o.Use(session.New(session.Options{
         MaxAge:time.Minute * 20,
+        }))
+    o.Get("/", new(SessionAction))
+}
+```
+
+如果使用其它后台，则：
+```Go
+func main() {
+    o := tango.Classic()
+    o.Use(session.New(session.Options{
+        MaxAge:time.Minute * 20,
+        Store: redistore.New(Options{
+			Host:    "127.0.0.1",
+			DbIndex: 0,
+			MaxAge:  30 * time.Minute,
+		},
         }))
     o.Get("/", new(SessionAction))
 }

@@ -21,6 +21,7 @@ func (c *EventAction) After() {
 func main() {
     t := tango.Classic()
     t.Use(events.Events())
+    t.Get("/", new(EventAction))
     t.Run()
 }
 ```

@@ -29,11 +29,11 @@ Classic accepts a `Logger` interface, you should implement `Debug`, `Warn`, `Err
 If you only want to make a static web server, just:
 ```Go
 func main() {
-    t := tango.New(Static("./public", "", []string{"index.html", "index.htm"}))
+    t := tango.New(tango.Static(tango.StaticOptions{Prefix:"public"}))
     t.Run()
 }
 ```
-then put your files on `./public` folder, and you can visit them directly.
+then put your files on `./public` folder, and you can visit them directly as a `public` prefix.
 
 If you want to custom your Logger library, you can use:
 

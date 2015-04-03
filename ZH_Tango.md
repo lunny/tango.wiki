@@ -9,7 +9,24 @@ func main() {
 }
 ```
 
-当然可扩展性体现在你可以zidingi，比如你只是想要提供一个静态文件服务，则：
+默认的tango实例是debug模式，如果想运行在产品模式，则可以采用如下代码：
+```Go
+t := tango.Classic()
+t.Mode = tango.Prod
+```
+
+默认的tango有一个自带的Log，日志输出是在屏幕，如果您想使用自定义的Logger，则可以
+```Go
+import "github.com/lunny/log"
+
+...
+
+t := tango.Classic(log.Std)
+```
+
+Classic接受的Logger是一个接口，只要实现了Debug, Warn, Error等方法均可，因此您也可以采用自己的Logger组件。
+
+当然可扩展性体现在你可以自定义，比如你只是想要提供一个静态文件服务，则：
 ```Go
 func main() {
     t := tango.New(Static("./public", "", []string{"index.html", "index.htm"}))

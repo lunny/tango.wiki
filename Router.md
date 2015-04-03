@@ -15,7 +15,7 @@ Tango supports 3 forms path:
 
 The matched params can get By *Context
 For Named Path: `ctx.Params().Get(":name")`
-For Regexp Path: `ctx.Params().Get(":0")`
+For Regexp Path: `ctx.Params().Get(":0")` for all matched params and `ctx.Params().Get(":name")` for named params
 
 ## Funcs & Actions
 

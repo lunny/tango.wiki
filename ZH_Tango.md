@@ -29,7 +29,7 @@ Classic接受的Logger是一个接口，只要实现了Debug, Warn, Error等方�
 当然可扩展性体现在你可以自定义，比如你只是想要提供一个静态文件服务，则：
 ```Go
 func main() {
-    t := tango.New(Static("./public", "", []string{"index.html", "index.htm"}))
+   t := tango.New(tango.Static(tango.StaticOptions{Prefix:"public"}))
     t.Run()
 }
 ```

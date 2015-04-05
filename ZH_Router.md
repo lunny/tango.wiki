@@ -8,15 +8,16 @@ Tango支持3种形式的路由匹配规则：
 `tg.Get("/", new(Action))`
 * 命名路由
 `tg.Get("/:name", new(Action))`
+* 所有路由
+`tg.Get("/*name", new(Action))`
 * 正则路由
-`tg.Get("/(.*)", new(Action))`
+`tg.Get("/(:name.*)", new(Action))`
 
 ## Params
 
 请求路径匹配后的参数可以通过*Context获得：
 
-* 对于命名路由: `ctx.Params().Get(":name")`
-* 对于正则路由: `ctx.Params().Get(":0")`，如果是命名正则匹配，也可以用`ctx.Params().Get(":name")`
+* 所有非静态路由: `ctx.Params().Get(":name")`
 
 ## Funcs & Actions
 

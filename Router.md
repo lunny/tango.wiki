@@ -8,14 +8,15 @@ Tango supports 3 forms path:
 `tg.Get("/", new(Action))`
 * named path
 `tg.Get("/:name", new(Action))`
+* catch all path
+`tg.Get("/*name", new(Action))`
 * regexp path
-`tg.Get("/(.*)", new(Action))`
+`tg.Get("/(:name[0-9]+)", new(Action))`
 
 ## Params
 
 The matched params can get By *Context
-For Named Path: `ctx.Params().Get(":name")`
-For Regexp Path: `ctx.Params().Get(":0")` for all matched params and `ctx.Params().Get(":name")` for named params
+For named , catch-all or regexp Path: `ctx.Params().Get(":name")`
 
 ## Funcs & Actions
 

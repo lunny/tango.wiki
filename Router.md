@@ -5,25 +5,33 @@
 Tango supports 4 forms path:
 
 * static path
-`tg.Get("/", new(Action))`
-`tg.Get("/static", new(Action))`
+```Go
+tg.Get("/", new(Action))
+tg.Get("/static", new(Action))
+```
 
 * named path
-`tg.Get("/:name", new(Action))`
-`tg.Get("/(:name)", new(Action))`
-`tg.Get("/:name1/:name2", new(Action))`
-`tg.Get("/:name1-:name2", new(Action))`
-`tg.Get("/(:name1)sss(:name2)", new(Action))`
+```Go
+tg.Get("/:name", new(Action))
+tg.Get("/(:name)", new(Action))
+tg.Get("/:name1/:name2", new(Action))
+tg.Get("/:name1-:name2", new(Action))
+tg.Get("/(:name1)sss(:name2)", new(Action))
+```
 
 * catch-all path
-`tg.Get("/*name", new(Action))`
-`tg.Get("/ttt/*name", new(Action))`
-`tg.Get("/sss(*name)", new(Action))`
+```Go
+tg.Get("/*name", new(Action))
+tg.Get("/ttt/*name", new(Action))
+tg.Get("/sss(*name)", new(Action))
+```
 
 * regexp path
-`tg.Get("/(:name.*)", new(Action))`
-`tg.Get("/(:name[0-9]+)", new(Action))`
-`tg.Get("/(:name1)-(:name2[0-9]+)", new(Action))`
+```Go
+tg.Get("/(:name.*)", new(Action))
+tg.Get("/(:name[0-9]+)", new(Action))
+tg.Get("/(:name1)-(:name2[0-9]+)", new(Action))
+```
 
 ## Params
 

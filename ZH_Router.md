@@ -5,25 +5,33 @@
 Tango支持4种形式的路由匹配规则：
 
 * 静态路由
-`tg.Get("/", new(Action))`
-`tg.Get("/static", new(Action))`
+```Go
+tg.Get("/", new(Action))
+tg.Get("/static", new(Action))
+```
 
 * 命名路由
-`tg.Get("/:name", new(Action))`
-`tg.Get("/(:name)", new(Action))`
-`tg.Get("/:name1/:name2", new(Action))`
-`tg.Get("/:name1-:name2", new(Action))`
-`tg.Get("/(:name1)sss(:name2)", new(Action))`
+```Go
+tg.Get("/:name", new(Action))
+tg.Get("/(:name)", new(Action))
+tg.Get("/:name1/:name2", new(Action))
+tg.Get("/:name1-:name2", new(Action))
+tg.Get("/(:name1)sss(:name2)", new(Action))
+```
 
-* 路由
-`tg.Get("/*name", new(Action))`
-`tg.Get("/ttt/*name", new(Action))`
-`tg.Get("/sss(*name)", new(Action))`
+* Catch-All路由
+```Go
+tg.Get("/*name", new(Action))
+tg.Get("/ttt/*name", new(Action))
+tg.Get("/sss(*name)", new(Action))
+```
 
 * 正则路由
-`tg.Get("/(:name.*)", new(Action))`
-`tg.Get("/(:name[0-9]+)", new(Action))`
-`tg.Get("/(:name1)-(:name2[0-9]+)", new(Action))`
+```Go
+tg.Get("/(:name.*)", new(Action))
+tg.Get("/(:name[0-9]+)", new(Action))
+tg.Get("/(:name1)-(:name2[0-9]+)", new(Action))
+```
 
 ## Params
 

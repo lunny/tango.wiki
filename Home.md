@@ -17,3 +17,12 @@ Core Features:
 Middlewares:
 * [Events](Events)
 * [Session](Session)
+* [Flash](Flash)
+* [Xsrf](Xsrf)
+* [Binding](Binding)
+* [Renders](Renders)
+* [Tpongo2](Tpongo2)
+* [Debug](Debug)
+* [Captcha](Captcha)
+* [Basicauth](Basicauth)
+* [Dispatch](Dispatch)

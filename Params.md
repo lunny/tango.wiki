@@ -15,22 +15,7 @@ func main() {
 }
 ```
 
-For regexp parameters, use `:0`, `:1` to Get anonymous matches and `:name` for named matches.
-```Go
-type Action struct {
-    tango.Params
-}
-func (a *Action) Get() string {
-    return a.Params.Get(":0")
-}
-
-func main() {
-    t := tango.Classic()
-    t.Post("/(.*)", new(Action))
-    t.Run()
-}
-```
-
+For regexp parameters, also use :name` for named matches.
 ```Go
 type Action struct {
     tango.Params
@@ -41,7 +26,7 @@ func (a *Action) Get() string {
 
 func main() {
     t := tango.Classic()
-    t.Post("/(?<name>.*)", new(Action))
+    t.Post("/(:name.*)", new(Action))
     t.Run()
 }
 ```

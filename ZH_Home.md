@@ -13,3 +13,12 @@
 插件:
 * [Events](ZH_Events)
 * [Session](ZH_Session)
+* [Flash](Flash)
+* [Xsrf](Xsrf)
+* [Binding](Binding)
+* [Renders](Renders)
+* [Tpongo2](Tpongo2)
+* [Debug](Debug)
+* [Captcha](Captcha)
+* [Basicauth](Basicauth)
+* [Dispatch](Dispatch)

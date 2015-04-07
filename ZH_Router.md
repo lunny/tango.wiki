@@ -41,7 +41,7 @@ tg.Get("/(:name1)-(:name2[0-9]+)", new(Action))
 
 ## Funcs & Actions
 
-Tango 支持 5 种行驶的函数或结构体方法作为执行体：
+Tango 支持 5 种形式的函数或结构体方法作为执行体：
 
 * func()
 * func(http.ResponseWriter, *http.Request)

@@ -1,4 +1,12 @@
-* Events
+# Events
+
+## Installation
+
+```
+go get github.com/tango-contrib/events
+```
+
+## Usage 
 
 Your can execute your codes before and after struct methods:
 ```Go

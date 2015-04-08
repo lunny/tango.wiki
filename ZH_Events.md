@@ -1,4 +1,12 @@
-* Events
+# Events
+
+## 安装插件
+
+```
+go get github.com/tango-contrib/events
+```
+
+## 插件使用 
 
 Events插件让你可以在方法体执行前和执行后执行相关的代码，如：
 ```Go

@@ -16,3 +16,9 @@ type Logger interface {
 ```
 
 You can custom your log
+```Go
+l := log.New(out, "[tango] ", log.Ldefault())
+l.SetOutputLevel(log.Ldebug)
+t := tango.Classic(l)
+t.Run()
+```

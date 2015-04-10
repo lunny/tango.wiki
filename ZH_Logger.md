@@ -1,6 +1,6 @@
 # Logger
 
-Logger 是一个接口，默认使用 (https://github.com/lunny/log)[https://github.com/lunny/log] 作为Log。你也可以实现你自己的Logger。
+Logger 是一个接口，默认使用 [https://github.com/lunny/log](https://github.com/lunny/log) 作为Log。你也可以实现你自己的Logger。
 
 ```Go
 type Logger interface {

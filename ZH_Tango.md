@@ -9,19 +9,13 @@ func main() {
 }
 ```
 
-默认的tango实例是debug模式，如果想运行在产品模式，则可以采用如下代码：
-```Go
-t := tango.Classic()
-t.Mode = tango.Prod
-```
-
 默认的tango有一个自带的Log，日志输出是在屏幕，如果您想使用自定义的Logger，则可以
 ```Go
 import "github.com/lunny/log"
 
-...
-
-t := tango.Classic(log.Std)
+l := log.New(out, "[tango] ", log.Ldefault())
+l.SetOutputLevel(log.Ldebug)
+t := tango.Classic(l)
 ```
 
 Classic接受的Logger是一个接口，只要实现了Debug, Warn, Error等方法均可，因此您也可以采用自己的Logger组件。

@@ -6,6 +6,7 @@ Core Features:
 * [Tango](Tango)
 * [Router](Router)
 * [Params](Params)
+* [Logger](Logger)
 * [Group](Group)
 * [Return](Return)
 * [Static](Static)

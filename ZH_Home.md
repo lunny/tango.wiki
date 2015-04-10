@@ -2,6 +2,7 @@
 * [Tango](ZH_Tango)
 * [Router](ZH_Router)
 * [Params](ZH_Params)
+* [Logger](ZH_Logger)
 * [Group](ZH_Group)
 * [Return](ZH_Return)
 * [Static](ZH_Static)

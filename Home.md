@@ -14,6 +14,7 @@ Core Features:
 * [Handler](Handler)
 * [Injection](Injection)
 * [Error Handler](ErrHandler)
+* [Actions](Actions)
 
 Middlewares:
 * [Events](Events)

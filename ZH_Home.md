@@ -9,6 +9,8 @@
 * [Compress](ZH_Compress)
 * [Handler](ZH_Handler)
 * [Injection](ZH_Injection)
+* [Recovery](ZH_Recovery)
+* [Context](ZH_Context)
 * [ErrHandler](ZH_ErrHandler)
 * [Actions](ZH_Actions)
 

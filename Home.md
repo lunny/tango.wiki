@@ -13,6 +13,8 @@ Core Features:
 * [Compress](Compress)
 * [Handler](Handler)
 * [Injection](Injection)
+* [Recovery](Recovery)
+* [Context](Context)
 * [Error Handler](ErrHandler)
 * [Actions](Actions)
 

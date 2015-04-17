@@ -38,6 +38,32 @@ tg.Get("/(:name1)-(:name2[0-9]+)", new(Action))
 1. 静态路由和其它路由都匹配时，静态路由优先，跟添加的顺序无关；
 2. 其它路由之间根据添加的顺序，先添加的优先。
 
+例如:
+```Go
+t := tango.Classic()
+t.Get("/:name", new(Others))
+t.Get("/admin", new(Admin))
+t.Run()
+```
+以上代码，当请求 `/admin` 时, `Admin` 的 `Get` 方法将被执行。
+
+```Go
+t := tango.Classic()
+t.Get("/:name", new(Admin))
+t.Get("/*name", new(Others))
+t.Run()
+```
+以上代码，当请求 `/admin` 时, `Admin` 的 `Get` 方法将被执行；当请求 `/admin/ui`, `Others` 的 `Get` 方法将被执行。
+
+```Go
+t := tango.Classic()
+t.Get("/*name", new(Admin))
+t.Get("/:name", new(Others))
+t.Run()
+```
+
+以上代码， `Others` 的 `Get` 方法将永远不会被执行, 因为所有匹配的请求均会调用 `Admin` 的 `Get` 方法。
+
 ## Params
 
 请求路径匹配后的参数可以通过*Context获得：

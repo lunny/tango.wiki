@@ -33,6 +33,37 @@ tg.Get("/(:name[0-9]+)", new(Action))
 tg.Get("/(:name1)-(:name2[0-9]+)", new(Action))
 ```
 
+## Router Priority
+
+1. Static router is always first matched before other routers even it was added last.
+2. Other routers will order by it's added sequence.
+
+For examples:
+```Go
+t := tango.Classic()
+t.Get("/:name", new(Others))
+t.Get("/admin", new(Admin))
+t.Run()
+```
+When you request `/admin`, the `Admin`'s `Get` method will be invoked.
+
+```Go
+t := tango.Classic()
+t.Get("/:name", new(Admin))
+t.Get("/*name", new(Others))
+t.Run()
+```
+When you request `/admin`, the `Admin`'s `Get` method will be invoked. When you request `/admin/ui`, `Others`'s `Get` method will be invoked.
+
+```Go
+t := tango.Classic()
+t.Get("/*name", new(Admin))
+t.Get("/:name", new(Others))
+t.Run()
+```
+
+`Others`'s `Get` will never be invoked, because all matched requests will be matched to `Admin`'s `Get`.
+
 ## Params
 
 The matched params can get By *Context

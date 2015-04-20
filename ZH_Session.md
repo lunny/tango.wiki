@@ -1,4 +1,4 @@
-Session 是一个[Tango](https://github.com/lunny/tango)的session插件. 
+Session 是一个 [Tango](https://github.com/lunny/tango) 的 session 中间件. 
 
 ## 后台
 

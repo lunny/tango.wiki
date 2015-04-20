@@ -1,4 +1,4 @@
-核心特性:
+核心特性及中间件:
 * [Tango](ZH_Tango)
 * [Router](ZH_Router)
 * [Params](ZH_Params)
@@ -14,7 +14,7 @@
 * [ErrHandler](ZH_ErrHandler)
 * [Actions](ZH_Actions)
 
-插件:
+官方中间件:
 * [Events](ZH_Events)
 * [Session](ZH_Session)
 * [Flash](ZH_Flash)

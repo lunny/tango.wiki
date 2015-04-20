@@ -68,7 +68,8 @@ t.Run()
 
 请求路径匹配后的参数可以通过*Context获得：
 
-* 所有非静态路由: `ctx.Params().Get(":name")`
+* 命名路由和正则路由: `ctx.Params().Get(":name")`
+* Catch-All路由：`ctx.Params().Get("*name")`
 
 ## Funcs & Actions
 

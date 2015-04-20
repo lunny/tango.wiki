@@ -1,4 +1,4 @@
-Debug中间件为你调试请求和返回提供方便，它是一个 [Tango](https://github.com/lunny/tango) 的插件。
+Debug中间件为你调试请求和返回提供方便，它是一个 [Tango](https://github.com/lunny/tango) 的中间件。
 
 ## 安装
 

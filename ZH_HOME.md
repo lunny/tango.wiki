@@ -2,15 +2,15 @@
 
 **核心特性及中间件:**
 * [Tango](ZH_Tango)  框架核心
-* [Logger](ZH_Logger)  日志
-* [Router](ZH_Router)  路由
-* [Group](ZH_Group)  路由组
+* [Logger](ZH_Logger)  日志记录器
+* [Router](ZH_Router)  URL路由
+* [Group](ZH_Group)  URL路由组
 * [Actions](ZH_Actions)  路由直接绑定到文件或目录
 * [Static](ZH_Static)  静态目录
 * [Return](ZH_Return)  控制器返回值
 * [Context](ZH_Context)  HTTP上下文
 * [ErrHandler](ZH_ErrHandler)  自定义错误
-* [Compress](ZH_Compress)  压缩
+* [Compress](ZH_Compress)  gzip或deflate格式的输出压缩
 * [Injection](ZH_Injection)  注入
 * [Recovery](ZH_Recovery)  异常恢复
 * [Handler](ZH_Handler)  中间件开发接口

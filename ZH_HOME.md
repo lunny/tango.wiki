@@ -19,7 +19,7 @@
 官方中间件:
 * [Events](ZH_Events)  事件
 * [Session](ZH_Session)  会话
-* [Flash](ZH_Flash)  闪存数据
+* [Flash](ZH_Flash)  请求间共享临时数据
 * [Xsrf](ZH_Xsrf)  跨站请求伪造防御
 * [Binding](ZH_Binding)
 * [Renders](ZH_Renders)  HTML/XML/JSON模板渲染

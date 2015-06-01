@@ -8,6 +8,7 @@ tg.Get("/", new(Action))
 tg.Get("/static", new(Action))
 ```
 匹配 URL：/ 到 Action结构体的Get函数
+
 匹配 URL：/static 到 Action结构体的Get函数
 
 * 命名路由

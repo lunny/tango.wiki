@@ -4,9 +4,11 @@ Tango支持4种形式的路由匹配规则：
 
 * 静态路由
 ```Go
-tg.Get("/", new(Action)) #匹配 URL：/ 到 Action结构体的Get函数
-tg.Get("/static", new(Action)) #匹配 URL：/static 到 Action结构体的Get函数
+tg.Get("/", new(Action))
+tg.Get("/static", new(Action))
 ```
+#匹配 URL：/ 到 Action结构体的Get函数
+#匹配 URL：/static 到 Action结构体的Get函数
 
 * 命名路由
 ```Go

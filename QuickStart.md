@@ -1,7 +1,9 @@
 ## 快速入门
 
 安装Tango：
-    go get github.com/lunny/tango
+```go
+go get github.com/lunny/tango
+```
 
 一个经典的Tango例子如下：
 

@@ -1,4 +1,4 @@
-快速入门
+[快速入门](QuickStart)
 
 核心特性及中间件:
 * [Tango](ZH_Tango)  框架核心

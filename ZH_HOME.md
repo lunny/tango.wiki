@@ -3,7 +3,6 @@
 **核心特性及中间件:**
 * [Tango](ZH_Tango)  框架核心
 * [Router](ZH_Router)  路由
-* [Params](ZH_Params)
 * [Logger](ZH_Logger)  日志
 * [Group](ZH_Group)
 * [Return](ZH_Return)  控制器返回值

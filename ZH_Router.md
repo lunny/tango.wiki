@@ -82,7 +82,7 @@ Tango 支持 5 种形式的函数或结构体方法作为执行体：
 * func(*http.Request)
 * struct.Get()
 
-## func()
+* func()
 ```Go
 t := tango.Classic()
 t.Get("/", func() string {
@@ -90,7 +90,7 @@ t.Get("/", func() string {
 })
 ```
 
-## func(http.ResponseWriter, *http.Request)
+* func(http.ResponseWriter, *http.Request)
 ```Go
 t := tango.Classic()
 t.Post("/", func(w http.ResponseWriter, *http.Request) {
@@ -98,7 +98,7 @@ t.Post("/", func(w http.ResponseWriter, *http.Request) {
 })
 ```
 
-## func(http.ResponseWriter)
+* func(http.ResponseWriter)
 ```Go
 t := tango.Classic()
 t.Post("/", func(w http.ResponseWriter) {
@@ -106,7 +106,7 @@ t.Post("/", func(w http.ResponseWriter) {
 })
 ```
 
-## func(*http.Request)
+* func(*http.Request)
 ```Go
 t := tango.Classic()
 t.Post("/", func(req *http.Request) string {
@@ -114,7 +114,7 @@ t.Post("/", func(req *http.Request) string {
 })
 ```
 
-## func(*tango.Context)
+* func(*tango.Context)
 ```Go
 t := tango.Classic()
 t.Get("/:name", func(ctx *tango.Context) {
@@ -122,7 +122,7 @@ t.Get("/:name", func(ctx *tango.Context) {
 })
 ```
 
-## structs
+* structs
 ```Go
 type Action struct {}
 func (a *Action) Get() string {

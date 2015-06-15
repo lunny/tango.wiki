@@ -20,7 +20,7 @@
 * [Events](ZH_Events)  事件
 * [Session](ZH_Session)  会话
 * [Flash](ZH_Flash)  请求间共享临时数据
-* [Xsrf](ZH_Xsrf)  跨站请求伪造防御
+* [XSRF](ZH_Xsrf)  跨站请求伪造防御
 * [Binding](ZH_Binding) 请求参数映射到结构体
 * [Renders](ZH_Renders)  HTML/XML/JSON模板渲染
 * [Tpongo2](ZH_Tpongo2) Pongo2模板引擎支持

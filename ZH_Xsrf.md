@@ -62,7 +62,7 @@ func (a *Action) AutoCheck() bool {
 }
 
 func (a *Action) Post() {
-    if c.IsValid() == false {
+    if a.IsValid() == false {
         //这里写XSRF校验失败的代码
     }
     a.Renew()  //重新生成新的XSRF值，刷新表单时XSRF会校验失败

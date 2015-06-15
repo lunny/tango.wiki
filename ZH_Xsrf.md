@@ -1,41 +1,70 @@
-Xsrf中间件是一个xsrf检测 [Tango](https://github.com/lunny/tango) 中间件。
+XSRF中间件可以起到防止跨站请求伪造和表单重复提交的作用。
 
 ## 安装
-
     go get github.com/tango-contrib/xsrf
 
 ## 示例
-
 ```Go
-type XsrfAction struct {
+type Action struct {
     render.Render
     xsrf.Checker
 }
 
-func (x *XsrfAction) Get() error {
-    return x.Render("test.html", render.T{
-        "XsrfFormHtml": x.XsrfFormHtml(),
+func (a *Action) Get() error {
+    return a.Render("test.html", render.T{
+        "XsrfFormHtml": a.XsrfFormHtml(),
     })
 }
 
-func (x *XsrfAction) Post() {
-    // xsrf will be checked before this being called
+func (a *Action) Post() {
+    //如果XSRF校验通过，会执行这里的代码，否则会输出中间件的XSRF错误信息
 }
 
 func main() {
     t := tango.Classic()
-    t.Use(xsrf.New(expireTime))
+    t.Use(xsrf.New(expireTime))  //expireTime为XSRF值的刷新时间
     t.Run()
 }
 ```
 
-如果你希望某个Action不进行检测xsrf，则可以使用`xsrf.NoCheck`：
+如果希望某个Action不进行校验XSRF，可以在Action结构体中使用`xsrf.NoCheck`：
 ```Go
-type NoCheckAction struct {
+type Action struct {
     xsrf.NoCheck
 }
+```
 
-func (x *NoCheckAction) Post() {
-    // xsrf will NOT be checked before this being called
+如果希望某个Action不自动校验XSRF，改为自己校验XSRF，需要实现中间件的`AutoCheck()`方法：
+```Go
+type Action struct {
+    xsrf.Checker
+}
+
+func (a *Action) AutoCheck() bool {
+    return false
+}
+
+func (a *Action) Post() {
+    if c.IsValid() == false {
+        //这里写XSRF校验失败的代码
+    }
+}
+```
+
+还可以在XSRF校验之后执行Renew()方法来生成新的XSRF值，实现防止表单刷新的作用：
+```Go
+type Action struct {
+    xsrf.Checker
+}
+
+func (a *Action) AutoCheck() bool {
+    return false
+}
+
+func (a *Action) Post() {
+    if c.IsValid() == false {
+        //这里写XSRF校验失败的代码
+    }
+    a.Renew()  //重新生成新的XSRF值，刷新表单时XSRF会校验失败
 }
 ```

@@ -1,4 +1,5 @@
-XSRF 是一个 [Tango](https://github.com/lunny/tango) 的 XSRF 中间件. 
+XSRF 是一个 [Tango](https://github.com/lunny/tango) 的 XSRF 中间件.
+
 可以起到防止跨站请求伪造和表单重复提交的作用。
 
 ## 安装

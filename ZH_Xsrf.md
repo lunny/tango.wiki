@@ -45,7 +45,7 @@ func (a *Action) AutoCheck() bool {
 }
 
 func (a *Action) Post() {
-    if c.IsValid() == false {
+    if a.IsValid() == false {
         //这里写XSRF校验失败的代码
     }
 }

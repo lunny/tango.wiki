@@ -17,7 +17,7 @@ func (a *Action) Get() error {
 }
 
 func (a *Action) Post() {
-    //如果XSRF校验通过，会执行这里的代码，否则会输出中间件的XSRF错误信息
+    //中间件会自动检查XSRF，如果校验失败会输出默认的错误信息
 }
 
 func main() {
@@ -34,7 +34,7 @@ type Action struct {
 }
 ```
 
-如果希望某个Action不自动校验XSRF，改为自己校验XSRF，需要实现中间件的`AutoCheck()`方法：
+如果希望某个Action不自动校验XSRF，改为自己校验XSRF后输出自定义的XSRF错误信息，则需要实现中间件的`AutoCheck()`方法：
 ```Go
 type Action struct {
     xsrf.Checker
@@ -51,7 +51,7 @@ func (a *Action) Post() {
 }
 ```
 
-还可以在XSRF校验之后执行Renew()方法来生成新的XSRF值，实现防止表单刷新的作用：
+还可以在XSRF校验之后执行 `Renew()` 方法来生成新的XSRF值，起到防止表单刷新的作用：
 ```Go
 type Action struct {
     xsrf.Checker

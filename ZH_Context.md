@@ -5,6 +5,9 @@
 ## `Req()`
 获取到*Request对象。
 
+## `Forms()`
+可以获取表单提交内容，具体参见 [Forms](ZH_Forms)
+
 ## `Cookies()`
 获取到Cookies对象并进行操作。
 

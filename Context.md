@@ -5,6 +5,9 @@ Context has many convenient method for complete your work.
 ## `Req()`
 Get *Request object.
 
+## `Forms()`
+Get query value by query key. See [Forms](Forms)
+
 ## `Cookies()`
 Get Cookies object.
 

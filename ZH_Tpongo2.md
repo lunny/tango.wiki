@@ -27,7 +27,7 @@ func (a *RenderAction) Get() error {
 
 func main() {
     o := tango.Classic()
-    o.Use(tpango2.New())
+    o.Use(tpongo2.New())
     o.Get("/", new(RenderAction))
 }
 ```

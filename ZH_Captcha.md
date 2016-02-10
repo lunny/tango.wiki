@@ -34,7 +34,7 @@ func (c *CaptchaAction) Post() string {
 
 func main() {
   	t := tango.Classic()
-	c, _ := cache.NewCache("memory", `{"interval":120}`)
+	c, _ := cache.NewCacher("memory", `{"interval":120}`)
 	t.Use(captcha.New(captcha.Options{}, c))
 	t.Any("/", new(CaptchaAction))
 	t.Run()

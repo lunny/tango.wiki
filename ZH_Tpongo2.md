@@ -16,7 +16,7 @@ import (
 )
 
 type RenderAction struct {
-    tpango2.Renderer
+    tpongo2.Renderer
 }
 
 func (a *RenderAction) Get() error {

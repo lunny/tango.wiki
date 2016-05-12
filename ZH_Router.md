@@ -144,3 +144,9 @@ func (a *Action) Get() string {
 t := tango.Classic()
 t.Get("/:name", new(Action))
 ```
+
+## 路由级别中间件
+中间件可以是全局的，也可以应用到某个Group，也可以只针对某个Route，针对某个Route的中间件作为可选参数紧跟在Action之后即可。
+```Go
+t.Get("/:name", new(Action), MyMiddleware1(), MyMiddlewares2())
+```

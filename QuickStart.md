@@ -16,7 +16,7 @@ import (
 )
 
 type Action struct {
-    tango.Json
+    tango.JSON
 }
 
 func (Action) Get() interface{} {
@@ -45,6 +45,6 @@ func main() {
 {"err":"something error"}
 ```
 
-这段代码因为拥有一个内嵌的`tango.Json`，所以返回值会被自动的转成Json
+这段代码因为拥有一个内嵌的`tango.JSON`，所以返回值会被自动的转成Json
 
 HTML输出请查看[开发文档](https://github.com/lunny/tango/wiki/ZH_HOME)中的[Renders中间件](https://github.com/tango-contrib/renders)

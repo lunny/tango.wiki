@@ -21,16 +21,18 @@ type Action struct {
 }
 ```
 
-## Json
+## JSON
+
 ```Go
 type Action struct {
-    tango.Json
+    tango.JSON
 }
 ```
 
-## Xml
+## XML
+
 ```Go
 type Action struct {
-    tango.Xml
+    tango.XML
 }
 ```

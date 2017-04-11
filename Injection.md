@@ -24,7 +24,7 @@ type Action struct {
 ## Json
 ```Go
 type Action struct {
-    tango.Json
+    tango.JSON
 }
 ```
 
